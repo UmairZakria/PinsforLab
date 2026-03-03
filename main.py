@@ -6,11 +6,13 @@ import sys
 
 def main():
     # Configuration
-    target_count = 36
+    target_count = 24
     
     # Mode selection: Set True for Discover (by Genre ID), False for Search (by text)
     is_discover_mode = True 
     
+    Board = input("Enter Board Name (e.g. 'Romance Movies'): ").strip()
+
     # Common TMDB Genre IDs: 
     # 28=Action, 12=Adventure, 16=Animation, 35=Comedy, 80=Crime, 18=Drama, 
     # 10751=Family, 14=Fantasy, 27=Horror, 10749=Romance, 878=Sci-Fi, 
@@ -50,8 +52,8 @@ def main():
     # Get batch number
     batch_num = batch_mgr.get_next_batch_number()
 
-    # Export to Excel
-    filepath = exporter.export(unique_movies, batch_num=batch_num)
+    # Export to Excel (include board name as a column)
+    filepath = exporter.export(unique_movies, batch_num=batch_num, board=Board)
     
     # Update local storage only after successful export
     for movie in unique_movies:

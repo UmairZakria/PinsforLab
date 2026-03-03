@@ -29,7 +29,16 @@ class ExcelExporter:
         )
         return description
 
-    def export(self, movies, batch_num=None):
+    def export(self, movies, batch_num=None, board=None):
+        """Export a list of movie dicts to an Excel file.
+
+        Args:
+            movies (list): List of movie dictionaries retrieved from TMDB.
+            batch_num (optional): If provided, used to name the output file.
+            board (str, optional): If provided, a "Board" column with this
+                value will be added to every row. This allows tracking the
+                Pinterest board name or similar metadata.
+        """
         import os
         
         # Ensure output directory exists
@@ -46,12 +55,15 @@ class ExcelExporter:
 
         data = []
         for movie in movies:
-            data.append({
+            row = {
                 "Page URL": movie.get('page_url'),
                 "Image URL": movie.get('image_url'),
                 "Pin Title": self.format_pin_title(movie.get('item_title')),
                 "Description": self.format_description(movie)
-            })
+            }
+            if board is not None:
+                row["Board"] = board
+            data.append(row)
 
         df = pd.DataFrame(data)
         df.to_excel(filepath, index=False)
